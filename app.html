@@ -25,7 +25,7 @@ body[data-role=employee] .staff-only{display:none!important}body:not([data-role=
 <aside class="sidebar">
  <div class="brand"><div class="logo">✓</div><div><strong>جدول آمن</strong><small>SAFE SCHEDULE</small></div></div>
  <nav class="nav">
-  <button class="active" data-page="dashboard">الرئيسية</button><button data-page="schedule">جدول الورديات</button><button class="staff-only" data-page="employees">الموظفون</button><button class="staff-only" data-page="safety">تحليل السلامة</button><button class="owner-only" data-page="settings">الإعدادات</button><button class="owner-only" data-page="users">الحسابات</button>
+  <button class="active" data-page="dashboard">الرئيسية</button><button data-page="schedule">جدول الورديات</button><button class="staff-only" data-page="employees">الموظفون</button><button class="staff-only" data-page="safety">تحليل السلامة</button><button class="staff-only" data-page="settings">الإعدادات</button><button class="owner-only" data-page="users">الحسابات</button>
  </nav>
  <div class="side-note">🛡️<br><b>السلامة أولاً</b><br>لا يكتفي النظام بتغطية الورديات؛ بل يفحص فترات الراحة وتسلسل الورديات قبل اعتماد الجدول.</div>
 </aside>
@@ -50,7 +50,7 @@ body[data-role=employee] .staff-only{display:none!important}body:not([data-role=
  <div id="scheduleMessage"></div><div id="scheduleTable" class="table-wrap" style="margin-top:15px"></div></div>
 </section>
 <section class="page" id="employees">
- <div class="card"><h3 class="section-title">إدارة الموظفين</h3><div class="formrow owner-only"><div class="field"><label>اسم الموظف</label><input id="empName" placeholder="مثال: أحمد محمد"></div><div class="field"><label>الحد الأسبوعي للساعات</label><input id="empHours" type="number" min="8" max="60" value="40"></div><div class="field" style="align-self:end"><button class="primary" id="addEmployee">إضافة موظف</button></div></div><div class="muted owner-only">إضافة الموظفين وحذفهم للمالك فقط. حذف الموظف يحذف حسابه أيضاً.</div><div class="employee-list" id="employeeList" style="margin-top:15px"></div></div>
+ <div class="card"><h3 class="section-title">إدارة الموظفين</h3><div class="formrow staff-only"><div class="field"><label>اسم الموظف</label><input id="empName" placeholder="مثال: أحمد محمد"></div><div class="field"><label>الحد الأسبوعي للساعات</label><input id="empHours" type="number" min="8" max="60" value="40"></div><div class="field" style="align-self:end"><button class="primary" id="addEmployee">إضافة موظف</button></div></div><div class="muted staff-only">المالك والمشرف يضيفون الموظفين. الحذف للمالك فقط لأنه يحذف حساب الموظف أيضاً.</div><div class="employee-list" id="employeeList" style="margin-top:15px"></div></div>
 </section>
 <section class="page" id="safety">
  <div class="card"><h3 class="section-title">تحليل السلامة المهنية ومخاطر التعب التراكمي</h3><div id="safetyDetails" class="empty">لا يوجد جدول لتحليله حالياً.</div></div>
@@ -93,7 +93,7 @@ let settings={minRest:11,maxNights:3,maxDays:5,maxHours:40,maxFatigue:8};
 // كل قراءة وتعديل يمر على الخادم، والخادم يتحقق من الجلسة والصلاحية في كل طلب
 const API='api/';let me=null,editMode=false;
 const roleNames={owner:'المالك',supervisor:'مشرف',employee:'موظف'};
-const allowedPages={employee:['dashboard','schedule'],supervisor:['dashboard','schedule','employees','safety'],owner:['dashboard','schedule','employees','safety','settings','users']};
+const allowedPages={employee:['dashboard','schedule'],supervisor:['dashboard','schedule','employees','safety','settings'],owner:['dashboard','schedule','employees','safety','settings','users']};
 async function api(path,opts={}){
  // PUT وDELETE تُرسل كـ POST مع _method لأن بعض الاستضافات تمنعها
  if(opts.method==='PUT'||opts.method==='DELETE'){path+=(path.includes('?')?'&':'?')+'_method='+opts.method;opts={...opts,method:'POST',body:opts.body||'{}'}}
@@ -212,7 +212,10 @@ async function doGenerate(){if(!$('weekStart').value)return alert('حدد بدا
  try{result=await api('schedule.php',{method:'POST',body:JSON.stringify(result)})}catch(e){$('scheduleMessage').innerHTML=`<div class="notice error">تعذر حفظ الجدول في قاعدة البيانات: ${esc(e.message)}</div>`;nav('schedule');return}
  schedule=result;renderAll();nav('schedule')}
 $('generate').onclick=doGenerate;$('generateTop').onclick=doGenerate;$('generateDash').onclick=doGenerate;$('toSchedule').onclick=()=>nav('schedule');
-$('saveSettings').onclick=async()=>{const g=(id,lo,hi,def)=>{let v=Number($(id).value);return Number.isFinite(v)&&v>=lo&&v<=hi?v:def};let next={minRest:g('minRest',8,24,11),maxNights:g('maxNights',1,5,3),maxDays:g('maxDays',2,7,5),maxHours:g('maxHours',8,60,40),maxFatigue:g('maxFatigue',3,15,8)};
+// كل قيمة تُفحص: إذا كانت خارج الحدود يظهر تنبيه ولا يُحفظ شيء (BUG-02)
+$('saveSettings').onclick=async()=>{const rules=[['minRest','أقل راحة بين الورديات',8,24],['maxNights','أقصى ليالٍ متتالية',1,5],['maxDays','أقصى أيام عمل متتالية',2,7],['maxHours','ساعات العمل الأسبوعية',8,60],['maxFatigue','حد التعب التراكمي',3,15]];
+ let next={},bad=[];for(const [id,label,lo,hi] of rules){const raw=$(id).value.trim(),v=Number(raw);if(raw===''||!Number.isFinite(v)||v<lo||v>hi)bad.push(`${label}: المسموح من ${lo} إلى ${hi}`);else next[id]=v}
+ if(bad.length)return alert('ما تم الحفظ، صحّح القيم التالية:\n• '+bad.join('\n• '));
  try{next=await api('settings.php',{method:'PUT',body:JSON.stringify(next)})}catch(e){return alert(e.message)}
  settings=next;loadSettings();alert('تم حفظ إعدادات السلامة');renderAll()};
 function loadSettings(){for(let k in settings)if($(k))$(k).value=settings[k]}
