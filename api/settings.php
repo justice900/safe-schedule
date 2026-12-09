@@ -1,7 +1,7 @@
 <?php
 // GET: إعدادات السلامة · PUT: حفظ الإعدادات (مع التحقق من النطاقات)
 require __DIR__ . '/db.php';
-$me = require_role(); // القراءة لأي مستخدم مسجل، والتعديل للمالك فقط
+$me = require_role(); // القراءة لأي مستخدم مسجل، والتعديل للمالك والمشرف (FR-07)
 
 switch (method()) {
     case 'GET':
@@ -9,7 +9,7 @@ switch (method()) {
 
     case 'PUT':
     case 'POST':
-        if ($me['role'] !== 'owner') fail('تعديل إعدادات السلامة للمالك فقط', 403);
+        if (!in_array($me['role'], ['owner', 'supervisor'], true)) fail('تعديل إعدادات السلامة للمالك والمشرف فقط', 403);
         $in = body();
         $minRest    = (int)num_in_range($in['minRest']    ?? null, 8, 24, 'أقل راحة بين الورديات');
         $maxNights  = (int)num_in_range($in['maxNights']  ?? null, 1, 5,  'أقصى ليالٍ متتالية');
