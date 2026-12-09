@@ -23,7 +23,7 @@ CREATE TABLE employees (
   weekly_limit  TINYINT UNSIGNED NOT NULL DEFAULT 40,      -- الحد الأسبوعي للساعات
   created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT chk_emp_limit CHECK (weekly_limit BETWEEN 8 AND 60)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- إعدادات قواعد السلامة (صف واحد فقط id = 1)
 CREATE TABLE settings (
@@ -34,7 +34,7 @@ CREATE TABLE settings (
   max_hours    TINYINT UNSIGNED NOT NULL DEFAULT 40,       -- سقف الساعات الأسبوعية
   max_fatigue  DECIMAL(4,1)     NOT NULL DEFAULT 8.0,      -- حد التعب التراكمي
   CONSTRAINT chk_single_row CHECK (id = 1)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- أنواع الورديات (الليلية تنتهي 30 = الساعة 6 صباح اليوم التالي)
 CREATE TABLE shifts (
@@ -42,7 +42,7 @@ CREATE TABLE shifts (
   name        VARCHAR(20) NOT NULL,
   start_hour  TINYINT UNSIGNED NOT NULL,
   end_hour    TINYINT UNSIGNED NOT NULL
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- الجدول الأسبوعي المعتمد
 CREATE TABLE schedules (
@@ -52,7 +52,7 @@ CREATE TABLE schedules (
   search_nodes  INT UNSIGNED NOT NULL DEFAULT 0,            -- عدد حالات البحث في Backtracking
   created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT chk_coverage CHECK (coverage BETWEEN 1 AND 2)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- تفاصيل الجدول: من يعمل في أي يوم وأي وردية
 CREATE TABLE schedule_items (
@@ -68,7 +68,7 @@ CREATE TABLE schedule_items (
   CONSTRAINT uq_slot      UNIQUE (schedule_id, day_index, shift_code, slot_index),  -- المقعد لا يتكرر
   CONSTRAINT uq_emp_shift UNIQUE (schedule_id, employee_id, day_index, shift_code), -- الموظف لا يتكرر في نفس الوردية
   CONSTRAINT chk_day CHECK (day_index BETWEEN 0 AND 6)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- المستخدمون والصلاحيات
 -- owner: كل الصلاحيات · supervisor: الجدول والتعديل عليه · employee: جدوله فقط
@@ -82,7 +82,7 @@ CREATE TABLE users (
   employee_id    INT UNSIGNED NULL UNIQUE,                   -- لحسابات الموظفين فقط
   created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_user_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------- بيانات أولية ----------------
 INSERT INTO settings (id) VALUES (1);
