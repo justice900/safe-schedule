@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><meta name="description" content="جدول آمن - نظام ذكي لجدولة الورديات وتقليل مخاطر التعب التراكمي">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>جدول آمن | Safe Schedule</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--navy:#102a43;--blue:#176b87;--cyan:#dff4f4;--bg:#f3f7fa;--ink:#183247;--muted:#6b7f8f;--line:#e3ebf0;--white:#fff;--green:#16845b;--red:#bd3e4b;--amber:#b7791f;--shadow:0 8px 28px #102a4310}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;font-weight:700}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:white;padding:25px 16px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.logo{width:42px;height:42px;border-radius:13px;background:#1e8098;display:grid;place-items:center;font-size:23px}.brand strong{font-size:19px}.brand small{display:block;color:#b7d1dd;font-size:11px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#c9d9e2;text-align:right;padding:12px 14px;font-weight:600}.nav button.active,.nav button:hover{background:#ffffff18;color:white}.side-note{margin-top:auto;background:#ffffff12;border:1px solid #ffffff20;padding:14px;border-radius:13px;font-size:12px;color:#d3e3eb;line-height:1.9}.main{padding:28px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.top h1{font-size:25px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--blue);color:white}.secondary{background:#e7f0f5;color:var(--navy)}.danger{background:#fff0f1;color:var(--red)}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat{display:flex;align-items:center;gap:13px}.stat-icon{width:43px;height:43px;border-radius:13px;background:#eaf4f7;display:grid;place-items:center;font-size:20px}.stat b{font-size:23px;display:block}.stat span{color:var(--muted);font-size:12px}.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:16px}.muted{color:var(--muted);font-size:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{padding:11px 9px;text-align:center;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:700;background:#f8fafb}td:first-child,th:first-child{text-align:right}.pill{display:inline-block;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:700}.morning{background:#fff4d9;color:#986500}.evening{background:#e8efff;color:#3d5ca7}.night{background:#eee8ff;color:#6948a5}.off{background:#edf2f5;color:#6d7d88}.safe{color:var(--green)}.risk{color:var(--red)}.notice{padding:12px 14px;border-radius:11px;background:#eaf7f1;color:#176747;font-size:12px;line-height:1.8;margin:12px 0}.warning{background:#fff5e5;color:#885b14}.error{background:#fff0f1;color:#a72e3b}.page{display:none}.page.active{display:block}.formrow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.field{display:grid;gap:5px;flex:1;min-width:145px}.field label{font-size:12px;color:var(--muted)}.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink);min-width:0}.employee-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.employee{border:1px solid var(--line);padding:13px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.employee small{display:block;color:var(--muted)}.empty{text-align:center;padding:30px;color:var(--muted)}.riskbar{height:9px;background:#edf1f4;border-radius:9px;overflow:hidden;margin-top:8px}.riskbar i{display:block;height:100%;background:#22a477;border-radius:9px}.riskbar i.mid{background:#e2a43a}.riskbar i.high{background:#c74b56}.rule{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}.footer{margin-top:20px;color:#8293a0;font-size:11px;text-align:center}.mobile-head{display:none}
+/* تسجيل الدخول والصلاحيات */
+.login{position:fixed;inset:0;background:var(--navy);display:none;place-items:center;z-index:50;padding:20px}body.need-login .login{display:grid}body.need-login .app{display:none}body.booting .app{visibility:hidden}
+.login form{width:min(400px,100%);display:grid;gap:12px}.login h2{margin:0;color:var(--navy)}.login .brand{padding:0;color:var(--navy)}.login .brand small{color:var(--muted)}
+.down-box{display:none;width:min(420px,100%);gap:12px}body.server-down .down-box{display:grid}body.server-down #loginForm{display:none}.setup-only{display:none!important}body.need-setup .setup-only{display:grid!important}
+body[data-role=employee] .staff-only{display:none!important}body:not([data-role=owner]) .owner-only{display:none!important}body[data-role=employee] .grid2{grid-template-columns:1fr}
+.userbox{display:flex;align-items:center;gap:8px;background:#e7f0f5;border-radius:10px;padding:6px 6px 6px 12px;font-size:12px}.userbox b{color:var(--navy)}.userbox button{padding:6px 10px;font-size:12px}
+.cell-select{border:1px solid var(--line);border-radius:8px;padding:4px;font-size:11px;max-width:130px;background:white}.editing td{background:#fffdf5}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:12px;position:sticky;top:0;z-index:5;flex-direction:row;align-items:center;justify-content:space-between}.brand small,.side-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px;font-size:12px}.main{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.top h1{font-size:21px}.employee-list{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:12px}.stat b{font-size:19px}.actions button{padding:8px 10px;font-size:12px}.sidebar{gap:7px}.brand strong{font-size:14px}.logo{width:34px;height:34px}.nav button{font-size:11px}}
+@media print{.sidebar,.actions,.formrow,.footer{display:none!important}.app{display:block}.card{box-shadow:none;border:0}}
+</style></head>
+<body class="booting">
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✓</div><div><strong>جدول آمن</strong><small>SAFE SCHEDULE</small></div></div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard">الرئيسية</button><button data-page="schedule">جدول الورديات</button><button class="staff-only" data-page="employees">الموظفون</button><button class="staff-only" data-page="safety">تحليل السلامة</button><button class="owner-only" data-page="settings">الإعدادات</button><button class="owner-only" data-page="users">الحسابات</button>
+ </nav>
+ <div class="side-note">🛡️<br><b>السلامة أولاً</b><br>لا يكتفي النظام بتغطية الورديات؛ بل يفحص فترات الراحة وتسلسل الورديات قبل اعتماد الجدول.</div>
+</aside>
+<main class="main">
+<header class="top"><div><h1 id="pageTitle">لوحة التحكم</h1><div class="sub" id="today"></div><div class="sub" id="dbStatus"></div></div><div class="actions"><div class="userbox" id="userbox" hidden><span>👤 <b id="userName"></b> · <span id="userRole"></span></span><button class="secondary" id="logout">خروج</button></div><button class="secondary" id="installBtn" hidden>تثبيت التطبيق</button><button class="primary staff-only" id="generateTop">＋ إنشاء جدول آمن</button></div></header>
+<section class="page active" id="dashboard">
+ <div class="stats">
+  <div class="card stat staff-only"><div class="stat-icon">👥</div><div><b id="employeeCount">0</b><span>إجمالي الموظفين</span></div></div>
+  <div class="card stat"><div class="stat-icon">📅</div><div><b id="shiftCount">0</b><span>الورديات المجدولة</span></div></div>
+  <div class="card stat"><div class="stat-icon">🛡️</div><div><b id="safeCount">—</b><span id="safeLabel">حالة الجدول</span></div></div>
+  <div class="card stat"><div class="stat-icon">🌙</div><div><b id="nightCount">0</b><span>ورديات ليلية</span></div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h3 class="section-title"><span id="dashTitle">ملخص جدول الأسبوع</span> <span class="muted" id="weekLabel"></span></h3><div id="dashboardSchedule" class="table-wrap"></div><div class="actions" style="margin-top:13px"><button class="primary staff-only" id="generateDash">إنشاء جدول باستخدام Backtracking</button><button class="secondary" id="toSchedule">عرض الجدول</button></div></div>
+  <div class="card staff-only"><h3 class="section-title">مؤشر السلامة</h3><div id="safetySummary" class="empty">أنشئ جدولاً لعرض تحليل السلامة.</div><div class="notice">يعتمد التقييم على قواعد تشغيلية قابلة للتعديل، ولا يمثل تشخيصاً طبياً أو ضماناً لانتفاء المخاطر.</div></div>
+ </div>
+</section>
+<section class="page" id="schedule">
+ <div class="card"><h3 class="section-title">جدول الورديات الأسبوعي <span class="muted">صباحي • مسائي • ليلي</span></h3>
+ <div class="formrow staff-only"><div class="field"><label>بداية الأسبوع</label><input type="date" id="weekStart"></div><div class="field"><label>عدد الموظفين المطلوب لكل وردية</label><select id="coverage"><option value="1">موظف واحد</option><option value="2">موظفان</option></select></div></div>
+ <div class="actions"><button class="primary staff-only" id="generate">توليد جدول آمن</button><button class="secondary staff-only" id="editToggle">✏️ تعديل يدوي</button><button class="secondary" id="csv">تصدير CSV</button><button class="secondary" id="print">طباعة الجدول</button></div>
+ <div id="scheduleMessage"></div><div id="scheduleTable" class="table-wrap" style="margin-top:15px"></div></div>
+</section>
+<section class="page" id="employees">
+ <div class="card"><h3 class="section-title">إدارة الموظفين</h3><div class="formrow owner-only"><div class="field"><label>اسم الموظف</label><input id="empName" placeholder="مثال: أحمد محمد"></div><div class="field"><label>الحد الأسبوعي للساعات</label><input id="empHours" type="number" min="8" max="60" value="40"></div><div class="field" style="align-self:end"><button class="primary" id="addEmployee">إضافة موظف</button></div></div><div class="muted owner-only">إضافة الموظفين وحذفهم للمالك فقط. حذف الموظف يحذف حسابه أيضاً.</div><div class="employee-list" id="employeeList" style="margin-top:15px"></div></div>
+</section>
+<section class="page" id="safety">
+ <div class="card"><h3 class="section-title">تحليل السلامة المهنية ومخاطر التعب التراكمي</h3><div id="safetyDetails" class="empty">لا يوجد جدول لتحليله حالياً.</div></div>
+ <div class="card" style="margin-top:15px"><h3 class="section-title">قواعد الفحص المستخدمة</h3><div class="rule"><span>الحد الأدنى للراحة بين ورديتين</span><b id="rMin">11 ساعة</b></div><div class="rule"><span>الورديات الليلية المتتالية</span><b id="rNight">3 كحد أقصى</b></div><div class="rule"><span>أيام العمل المتتالية</span><b id="rDays">5 كحد أقصى</b></div><div class="rule"><span>الحد الأسبوعي الافتراضي</span><b id="rHrs">40 ساعة</b></div><div class="rule"><span>حد التعب التراكمي</span><b id="rFat">8</b></div><p class="muted">هذه إعدادات نموذج أولي مستندة إلى إرشادات وأبحاث منشورة؛ ينبغي تكييفها مع نظام العمل المحلي وطبيعة المهنة وسياسة المنشأة.</p></div>
+</section>
+<section class="page" id="settings">
+ <div class="card"><h3 class="section-title">إعدادات قواعد السلامة</h3><div class="formrow"><div class="field"><label>أقل راحة بين الورديات (ساعة)</label><input id="minRest" type="number" min="8" max="24" value="11"></div><div class="field"><label>أقصى ليالٍ متتالية</label><input id="maxNights" type="number" min="1" max="5" value="3"></div><div class="field"><label>أقصى أيام عمل متتالية</label><input id="maxDays" type="number" min="2" max="7" value="5"></div><div class="field"><label>ساعات العمل الأسبوعية</label><input id="maxHours" type="number" min="8" max="60" value="40"></div><div class="field"><label>حد التعب التراكمي المسموح</label><input id="maxFatigue" type="number" min="3" max="15" step="0.5" value="8"></div></div><button class="primary" id="saveSettings">حفظ الإعدادات</button><div class="notice">تغيير القواعد يؤثر على خوارزمية إنشاء الجدول في المرات القادمة.</div></div>
+ <div class="card" style="margin-top:15px"><h3 class="section-title">بيانات المشروع</h3><p>اسم النظام: جدول آمن (Safe Schedule)</p><p>الفريق: فيصل الشمري – سلطان العتيبي – يوسف الحربي</p><p>الخوارزمية: Backtracking مع ترتيب مرشحين لتحسين توزيع الأحمال (Optimization heuristic).</p><p>التخزين: قاعدة بيانات MySQL عبر واجهة PHP، مع تسجيل دخول وصلاحيات (مالك، مشرف، موظف).</p></div>
+</section>
+<section class="page" id="users">
+ <div class="card"><h3 class="section-title">إدارة الحسابات</h3>
+ <div class="formrow"><div class="field"><label>الدور</label><select id="uRole"><option value="employee">موظف</option><option value="supervisor">مشرف</option></select></div>
+ <div class="field" id="uEmpField"><label>الموظف المرتبط</label><select id="uEmp"></select></div>
+ <div class="field" id="uNameField" style="display:none"><label>اسم المشرف</label><input id="uName"></div>
+ <div class="field"><label>اسم المستخدم</label><input id="uUser" dir="ltr" placeholder="ahmed" autocomplete="off"></div>
+ <div class="field"><label>كلمة المرور</label><input id="uPass" type="password" dir="ltr" autocomplete="new-password" placeholder="8 أحرف على الأقل"></div>
+ <div class="field" style="align-self:end"><button class="primary" id="addUser">إنشاء حساب</button></div></div>
+ <div class="muted">الموظف يشوف وردياته فقط · المشرف يشوف الجدول ويعدّل عليه · المالك يتحكم بكل شيء</div>
+ <div id="userList" class="table-wrap" style="margin-top:15px"></div></div>
+</section>
+<div class="footer">Safe Schedule • نموذج أكاديمي أولي • PHP + MySQL</div>
+</main></div>
+<div class="login"><form class="card" id="loginForm">
+ <div class="brand"><div class="logo" style="color:white">✓</div><div><strong>جدول آمن</strong><small>SAFE SCHEDULE</small></div></div>
+ <h2 id="loginTitle">تسجيل الدخول</h2><div class="muted" id="loginHint"></div>
+ <div class="field setup-only"><label>اسمك</label><input id="lgName" autocomplete="name"></div>
+ <div class="field"><label>اسم المستخدم</label><input id="lgUser" dir="ltr" autocomplete="username" required></div>
+ <div class="field"><label>كلمة المرور</label><input id="lgPass" type="password" dir="ltr" autocomplete="current-password" required></div>
+ <div id="loginErr"></div><button class="primary" id="loginBtn">دخول</button>
+</form>
+<div class="card down-box"><div class="brand"><div class="logo" style="color:white">✓</div><div><strong>جدول آمن</strong><small>SAFE SCHEDULE</small></div></div>
+ <h2>تعذر الاتصال بالخادم</h2><div class="notice error">الخادم أو قاعدة البيانات غير شغّالة. شغّل التطبيق من اختصار «Safe Schedule» أو شغّل Apache وMySQL من XAMPP، ثم اضغط «إعادة المحاولة».</div>
+ <button class="primary" id="retry">إعادة المحاولة</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+// البيانات كلها من قاعدة البيانات عبر الخادم بعد تسجيل الدخول (لا يوجد تخزين محلي)
+let employees=[],schedule=null;
+let settings={minRest:11,maxNights:3,maxDays:5,maxHours:40,maxFatigue:8};
+// ===== طبقة الاتصال بقاعدة البيانات (PHP + MySQL) =====
+// كل قراءة وتعديل يمر على الخادم، والخادم يتحقق من الجلسة والصلاحية في كل طلب
+const API='api/';let me=null,editMode=false;
+const roleNames={owner:'المالك',supervisor:'مشرف',employee:'موظف'};
+const allowedPages={employee:['dashboard','schedule'],supervisor:['dashboard','schedule','employees','safety'],owner:['dashboard','schedule','employees','safety','settings','users']};
+async function api(path,opts={}){
+ // PUT وDELETE تُرسل كـ POST مع _method لأن بعض الاستضافات تمنعها
+ if(opts.method==='PUT'||opts.method==='DELETE'){path+=(path.includes('?')?'&':'?')+'_method='+opts.method;opts={...opts,method:'POST',body:opts.body||'{}'}}
+ const r=await fetch(API+path,{cache:'no-store',credentials:'same-origin',...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});
+ let d;try{d=await r.json()}catch(e){throw Object.assign(new Error('الخادم لم يُرجع بيانات صحيحة'),{status:0})}
+ if(r.status===500&&!me)throw Object.assign(new Error(d&&d.error||'خطأ في الخادم'),{status:0});
+ if(r.status===401&&me){showLogin(false);}
+ if(!r.ok)throw Object.assign(new Error(d&&d.error||'تعذر الاتصال بالخادم'),{status:r.status,data:d});return d}
+async function boot(){
+ try{const s=await api('state.php');if(!Array.isArray(s.employees)||!s.settings||!s.user)throw Object.assign(new Error('bad'),{status:0});
+  employees=s.employees;settings=Object.assign(settings,s.settings);schedule=s.schedule;me=s.user;document.body.classList.remove('need-login','need-setup','server-down')}
+ catch(e){if(e.status===401)return showLogin(!!(e.data&&e.data.needSetup));return showServerDown()}
+ $('dbStatus').textContent='🟢 متصل بقاعدة البيانات (MySQL)';
+ applyRole();loadSettings();renderAll();document.body.classList.remove('booting')}
+function applyRole(){document.body.dataset.role=me.role;$('userbox').hidden=false;$('userName').textContent=me.name;$('userRole').textContent=roleNames[me.role];
+ $('safeLabel').textContent=me.role==='employee'?'ساعات عملي':'حالة الجدول';$('dashTitle').textContent=me.role==='employee'?'ورديّاتي هذا الأسبوع':'ملخص جدول الأسبوع';editMode=false;
+ if(!allowedPages[me.role].includes(document.querySelector('.page.active').id))nav('dashboard')}
+// الخادم أو قاعدة البيانات غير متاحة: لا يفتح التطبيق بدون خادم
+function showServerDown(){document.body.classList.remove('booting','need-setup');document.body.classList.add('need-login','server-down');me=null}
+$('retry').onclick=()=>{$('retry').disabled=true;boot().finally(()=>$('retry').disabled=false)};
+function showLogin(setup){document.body.classList.remove('booting','server-down');me=null;employees=[];schedule=null;document.body.classList.add('need-login');document.body.classList.toggle('need-setup',setup);delete document.body.dataset.role;
+ $('loginTitle').textContent=setup?'إنشاء حساب المالك':'تسجيل الدخول';$('loginHint').textContent=setup?'أول مرة: أنشئ حسابك كمالك للنظام، وبعدها تقدر تضيف المشرفين والموظفين.':'';
+ $('loginBtn').textContent=setup?'إنشاء الحساب والدخول':'دخول';$('lgPass').autocomplete=setup?'new-password':'current-password';$('loginErr').innerHTML='';$('lgUser').focus()}
+$('loginForm').onsubmit=async ev=>{ev.preventDefault();const setup=document.body.classList.contains('need-setup');$('loginBtn').disabled=true;
+ try{await api('auth.php',{method:'POST',body:JSON.stringify({action:setup?'setup':'login',username:$('lgUser').value.trim(),password:$('lgPass').value,name:$('lgName').value.trim()})});$('lgPass').value='';await boot()}
+ catch(e){$('loginErr').innerHTML=`<div class="notice error">${esc(e.message)}</div>`}finally{$('loginBtn').disabled=false}};
+$('logout').onclick=async()=>{try{await api('auth.php',{method:'POST',body:JSON.stringify({action:'logout'})})}catch(e){}location.reload()};
+const shifts=[{key:'M',name:'صباحية',start:6,end:14,cls:'morning'},{key:'E',name:'مسائية',start:14,end:22,cls:'evening'},{key:'N',name:'ليلية',start:22,end:30,cls:'night'}];
+const dayNames=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const pad=n=>String(n).padStart(2,'0');
+function localDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function dateFrom(s){return new Date(s+'T00:00:00')}
+function startOfWeek(d){let x=new Date(d);x.setDate(x.getDate()-x.getDay());return x}
+function initDate(){let d=startOfWeek(new Date());$('weekStart').value=localDate(d);$('today').textContent='نظام إدارة الورديات الآمن • '+new Intl.DateTimeFormat('ar-SA',{dateStyle:'full'}).format(new Date());$('weekLabel').textContent='أسبوع '+localDate(d)}
+function nav(page){if(me&&!allowedPages[me.role].includes(page))page='dashboard';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const titles={dashboard:'لوحة التحكم',schedule:'جدول الورديات',employees:'إدارة الموظفين',safety:'تحليل السلامة',settings:'الإعدادات',users:'إدارة الحسابات'};$('pageTitle').textContent=titles[page];if(page==='safety')renderSafety();if(page==='users')loadUsers()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>nav(b.dataset.page));
+function renderEmployees(){$('employeeCount').textContent=employees.length;$('employeeList').innerHTML=employees.map(e=>`<div class="employee"><div><b>${esc(e.name)}</b><small>الحد الأسبوعي: ${e.limit||settings.maxHours} ساعة</small></div><button class="danger owner-only" onclick="removeEmployee(${e.id})">حذف</button></div>`).join('')||'<div class="empty">لا يوجد موظفون. أضف موظفين للبدء.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.removeEmployee=async id=>{try{await api('employees.php?id='+encodeURIComponent(id),{method:'DELETE'})}catch(e){return alert(e.message)}employees=employees.filter(e=>e.id!==id);schedule=null;renderAll();if(me?.role==='owner')loadUsers()};
+$('addEmployee').onclick=async()=>{let name=$('empName').value.trim(),limit=Number($('empHours').value)||40;if(!name)return alert('اكتب اسم الموظف أولاً');if(limit<8||limit>60)return alert('الحد الأسبوعي يجب أن يكون بين 8 و60 ساعة');
+ let emp;try{emp=await api('employees.php',{method:'POST',body:JSON.stringify({name,limit})})}catch(e){return alert(e.message)}
+ employees.push(emp);$('empName').value='';schedule=null;renderAll();if(me?.role==='owner')loadUsers()};
+function slotsFor(week,coverage){let slots=[];for(let d=0;d<7;d++)for(let sh of shifts)for(let c=0;c<coverage;c++){let start=(d*24+sh.start)*60;slots.push({day:d,shift:sh.key,start,end:start+(sh.end-sh.start)*60,coverage:c})}return slots}
+function assigned(empId,arr){return arr.filter(a=>a.empId===empId)}
+// نموذج التعب التراكمي: العمل يرفعه (الليل أثقل وتتابع الأيام يزيده) والراحة تخفضه
+function fatigueOf(mine){let f=0,run=0,peak=0;for(let d=0;d<7;d++){const a=mine.filter(x=>x.day===d);if(!a.length){run=0;f=Math.max(0,f-2.5)}else{run++;f+=(a.some(x=>x.shift==='N')?2:1)+(run>4?.5*(run-4):0)}peak=Math.max(peak,f)}return peak}
+function updateRules(){$('rMin').textContent=settings.minRest+' ساعة';$('rNight').textContent=settings.maxNights+' كحد أقصى';$('rDays').textContent=settings.maxDays+' كحد أقصى';$('rHrs').textContent=settings.maxHours+' ساعة';$('rFat').textContent=settings.maxFatigue}
+function canAssign(emp,slot,arr){
+ let mine=assigned(emp.id,arr),hours=mine.reduce((s,a)=>s+(a.end-a.start)/60,0);
+ if(hours+(slot.end-slot.start)/60>Math.min(Number(emp.limit)||settings.maxHours,settings.maxHours))return false;
+ if(fatigueOf(mine.concat(slot))>settings.maxFatigue)return false;
+ for(let a of mine)if(Math.min(a.end,slot.end)>Math.max(a.start,slot.start)||Math.abs(slot.start-a.end)<settings.minRest*60&&slot.start>=a.end||Math.abs(a.start-slot.end)<settings.minRest*60&&a.start>=slot.end)return false;
+ // Count consecutive night shifts ending immediately before this night.
+ if(slot.shift==='N'){let count=0;for(let d=slot.day-1;d>=0;d--){if(mine.some(a=>a.day===d&&a.shift==='N'))count++;else break}if(count>=settings.maxNights)return false}
+ // Prevent excessive consecutive calendar workdays.
+ let worked=new Set(mine.map(a=>a.day));worked.add(slot.day);let run=0;
+ for(let d=0;d<7;d++){if(worked.has(d)){run++;if(run>settings.maxDays)return false}else run=0}
+ return true;
+}
+function generate(){
+ if(employees.length<3)return {ok:false,message:'تحتاج إلى 3 موظفين على الأقل لتغطية وردية صباحية ومسائية وليلية يومياً.'};
+ let coverage=Number($('coverage')?.value||1),slots=slotsFor($('weekStart').value,coverage),assignedSlots=[],nodes=0,maxNodes=250000;
+ let cap=employees.reduce((t,e)=>t+Math.min(Number(e.limit)||settings.maxHours,settings.maxHours),0),needH=slots.length*8;
+ if(needH>cap)return {ok:false,message:`المطلوب ${needH} ساعة أسبوعياً لكن طاقة الموظفين ${cap} ساعة فقط. أضف موظفين أو قلّل التغطية.`};
+ // Most constrained ordering: keep chronological order for reliable recovery calculations.
+ function dfs(i){
+  if(i===slots.length)return true;if(++nodes>maxNodes)return false;
+  let slot=slots[i],counts=employees.map(e=>({e,n:assigned(e.id,assignedSlots).length,h:assigned(e.id,assignedSlots).reduce((s,a)=>s+(a.end-a.start)/60,0)}));
+  counts.sort(()=>Math.random()-.5);counts.sort((a,b)=>a.n-b.n||a.h-b.h);
+  for(let x of counts){if(!canAssign(x.e,slot,assignedSlots))continue;assignedSlots.push({...slot,empId:x.e.id});if(dfs(i+1))return true;assignedSlots.pop()}
+  return false;
+ }
+ let ok=dfs(0);
+ if(!ok)return {ok:false,message:'تعذر إيجاد جدول يحقق جميع القيود. جرّب زيادة عدد الموظفين أو تعديل التغطية أو مراجعة حدود السلامة. عدد محاولات البحث: '+nodes.toLocaleString('ar-SA')};
+ return {ok:true,items:assignedSlots,week:$('weekStart').value,coverage,nodes};
+}
+function validate(items){
+ let errors=[];for(let emp of employees){let mine=assigned(emp.id,items).sort((a,b)=>a.start-b.start);
+  for(let i=1;i<mine.length;i++){let rest=(mine[i].start-mine[i-1].end)/60;if(rest<0)errors.push(`${emp.name}: ورديتان متداخلتان`);else if(rest<settings.minRest)errors.push(`${emp.name}: راحة ${rest} ساعة فقط`)}
+  let nights=0,days=new Set(mine.map(a=>a.day)),run=0;for(let d=0;d<7;d++){if(mine.some(a=>a.day===d))run++;else run=0;if(run>settings.maxDays)errors.push(`${emp.name}: أيام عمل متتالية أكثر من الحد`);if(mine.some(a=>a.day===d&&a.shift==='N')){nights++;if(nights>settings.maxNights)errors.push(`${emp.name}: ليالٍ متتالية أكثر من الحد`)}else nights=0}
+  let hours=mine.reduce((s,a)=>s+(a.end-a.start)/60,0);if(hours>Math.min(emp.limit||settings.maxHours,settings.maxHours))errors.push(`${emp.name}: تجاوز الساعات الأسبوعية`);
+  if(fatigueOf(mine)>settings.maxFatigue)errors.push(`${emp.name}: التعب التراكمي أعلى من الحد`);
+ }return [...new Set(errors)];
+}
+function employeeName(id){return employees.find(e=>e.id===id)?.name||'غير معروف'}
+function tableHTML(items,editable){if(!items?.length)return '<div class="empty">لم يتم إنشاء جدول بعد.</div>';let days=Array.from({length:7},(_,d)=>{let dt=dateFrom(schedule.week);dt.setDate(dt.getDate()+d);return `<tr><td><b>${dayNames[dt.getDay()]}</b><div class="muted">${localDate(dt)}</div></td>${shifts.map(sh=>{let assignedHere=items.filter(a=>a.day===d&&a.shift===sh.key);return `<td>${assignedHere.map(a=>editable?`<select class="cell-select" data-idx="${items.indexOf(a)}">${employees.map(e=>`<option value="${e.id}"${e.id===a.empId?' selected':''}>${esc(e.name)}</option>`).join('')}</select>`:`<span class="pill ${sh.cls}">${esc(employeeName(a.empId))}</span>`).join('<br>')||'—'}</td>`}).join('')}</tr>`}).join('');
+ return `<table class="${editable?'editing':''}"><thead><tr><th>اليوم</th><th>الصباحية<br><span class="muted">06:00–14:00</span></th><th>المسائية<br><span class="muted">14:00–22:00</span></th><th>الليلية<br><span class="muted">22:00–06:00</span></th></tr></thead><tbody>${days}</tbody></table>`}
+function safetyScore(items){let errors=validate(items);let nightLoads=employees.map(e=>assigned(e.id,items).filter(a=>a.shift==='N').length);let maxN=Math.max(0,...nightLoads);let peak=Math.max(0,...employees.map(e=>fatigueOf(assigned(e.id,items))));let score=Math.max(0,Math.round(100-errors.length*25-peak/settings.maxFatigue*20));return {errors,score,maxN,peak}}
+function renderSchedule(){let items=schedule?.items||[];const canEdit=me&&me.role!=='employee';$('editToggle').textContent=editMode?'✓ إنهاء التعديل':'✏️ تعديل يدوي';$('editToggle').disabled=!schedule;$('scheduleTable').innerHTML=tableHTML(items,editMode&&canEdit);if(schedule){let v=safetyScore(items);$('scheduleMessage').innerHTML=v.errors.length?`<div class="notice error">⚠️ لم يجتز الجدول فحص السلامة: ${v.errors.join('، ')}</div>`:`<div class="notice">✓ اجتاز الجدول قواعد الفحص المحددة. عدد حالات البحث: ${schedule.nodes.toLocaleString('ar-SA')}</div>`}else $('scheduleMessage').innerHTML=''}
+function renderSafety(){if(!schedule){$('safetyDetails').innerHTML='<div class="empty">أنشئ جدولاً أولاً لعرض التحليل.</div>';return}let v=safetyScore(schedule.items);let html=`<div class="stats"><div class="card stat"><div><b>${v.score}%</b><span>مؤشر التزام تقديري</span></div></div><div class="card stat"><div><b>${v.maxN}</b><span>أعلى عدد ورديات ليلية للموظف</span></div></div><div class="card stat"><div><b>${v.errors.length}</b><span>مخالفات القواعد</span></div></div><div class="card stat"><div><b>${v.peak.toFixed(1)}</b><span>أعلى تعب تراكمي (الحد ${settings.maxFatigue})</span></div></div></div>`;
+ html+=v.errors.length?`<div class="notice error">تم اكتشاف ملاحظات: ${v.errors.join('، ')}</div>`:'<div class="notice">✓ لم تُكتشف مخالفات للقواعد المفعّلة في هذا النموذج.</div>';
+ html+='<h4>توزيع الورديات وساعات العمل</h4><div class="table-wrap"><table><thead><tr><th>الموظف</th><th>عدد الورديات</th><th>ساعات العمل</th><th>الورديات الليلية</th><th>أعلى تعب تراكمي</th><th>الحالة</th></tr></thead><tbody>';
+ employees.forEach(e=>{let a=assigned(e.id,schedule.items),h=a.reduce((s,x)=>s+(x.end-x.start)/60,0),n=a.filter(x=>x.shift==='N').length;html+=`<tr><td>${esc(e.name)}</td><td>${a.length}</td><td>${h}</td><td>${n}</td><td>${fatigueOf(a).toFixed(1)}</td><td class="${h>settings.maxHours?'risk':'safe'}">${h>settings.maxHours?'مراجعة':'ضمن الحد'}</td></tr>`});html+='</tbody></table></div>';$('safetyDetails').innerHTML=html}
+function renderDashboard(){let items=schedule?.items||[];$('shiftCount').textContent=items.length;$('nightCount').textContent=items.filter(a=>a.shift==='N').length;$('safeCount').textContent=me?.role==='employee'?(items.length?items.length*8+' ساعة':'—'):schedule?(validate(items).length?'مراجعة':'آمن'):'—';$('dashboardSchedule').innerHTML=tableHTML(items);if(schedule){let v=safetyScore(items);$('safetySummary').innerHTML=`<b style="font-size:28px">${v.score}%</b><div class="muted">مؤشر التزام تقديري بالقواعد</div><div class="riskbar"><i class="${v.score<70?'high':v.score<90?'mid':''}" style="width:${v.score}%"></i></div><p class="muted">${v.errors.length?`عدد الملاحظات: ${v.errors.length}`:'لا توجد مخالفات للقواعد المفعّلة.'}</p>`}else $('safetySummary').innerHTML='<div class="empty">أنشئ جدولاً لعرض تحليل السلامة.</div>'}
+function renderAll(){updateRules();renderEmployees();renderSchedule();renderDashboard();renderSafety()}
+// التعديل اليدوي (المالك والمشرف): أي تغيير يُفحص بقواعد السلامة قبل الحفظ، والخادم يعيد الفحص
+$('editToggle').onclick=()=>{editMode=!editMode;renderSchedule()};
+$('scheduleTable').addEventListener('change',async ev=>{const sel=ev.target.closest('.cell-select');if(!sel)return;
+ const idx=Number(sel.dataset.idx),empId=Number(sel.value);let items=schedule.items.map((a,i)=>i===idx?{...a,empId}:a);let errs=validate(items);
+ if(errs.length){alert('ما ينفع هذا التعديل لأنه يخالف قواعد السلامة:\n• '+errs.join('\n• '));return renderSchedule()}
+ let next={...schedule,items};try{next=await api('schedule.php',{method:'POST',body:JSON.stringify(next)})}catch(e){alert(e.message);return renderSchedule()}
+ schedule=next;renderAll();$('scheduleMessage').innerHTML='<div class="notice">✓ تم حفظ التعديل بعد اجتياز فحص السلامة.</div>'});
+// إدارة الحسابات (المالك)
+let users=[];
+async function loadUsers(){if(me?.role!=='owner')return;
+ try{users=await api('users.php')}catch(e){$('userList').innerHTML=`<div class="notice error">${esc(e.message)}</div>`;return}renderUsers()}
+function renderUsers(){const linked=new Set(users.map(u=>u.employeeId).filter(Boolean));const free=employees.filter(e=>!linked.has(e.id));
+ $('uEmp').innerHTML=free.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')||'<option value="">كل الموظفين عندهم حسابات</option>';
+ $('userList').innerHTML=`<table><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>الدور</th><th>إجراءات</th></tr></thead><tbody>${users.map(u=>`<tr><td>${esc(u.employeeName||u.name)}</td><td dir="ltr">${esc(u.username)}</td><td><span class="pill ${u.role==='owner'?'night':u.role==='supervisor'?'evening':'off'}">${roleNames[u.role]}</span></td><td>${u.role==='owner'?'—':`<button class="secondary" onclick="resetPass(${u.id})">كلمة مرور جديدة</button> <button class="danger" onclick="removeUser(${u.id})">حذف</button>`}</td></tr>`).join('')}</tbody></table>`}
+$('uRole').onchange=()=>{const emp=$('uRole').value==='employee';$('uEmpField').style.display=emp?'':'none';$('uNameField').style.display=emp?'none':''};
+$('addUser').onclick=async()=>{try{await api('users.php',{method:'POST',body:JSON.stringify({role:$('uRole').value,employeeId:Number($('uEmp').value),name:$('uName').value.trim(),username:$('uUser').value.trim(),password:$('uPass').value})});
+ $('uUser').value=$('uPass').value=$('uName').value='';await loadUsers()}catch(e){alert(e.message)}};
+window.resetPass=async id=>{const p=prompt('كلمة المرور الجديدة (8 أحرف على الأقل):');if(!p)return;try{await api('users.php',{method:'PUT',body:JSON.stringify({id,password:p})});alert('تم تغيير كلمة المرور')}catch(e){alert(e.message)}};
+window.removeUser=async id=>{if(!confirm('حذف هذا الحساب؟'))return;try{await api('users.php?id='+id,{method:'DELETE'});await loadUsers()}catch(e){alert(e.message)}};
+async function doGenerate(){if(!$('weekStart').value)return alert('حدد بداية الأسبوع');let result=generate();if(!result.ok){$('scheduleMessage').innerHTML=`<div class="notice error">${result.message}</div>`;nav('schedule');return}
+ try{result=await api('schedule.php',{method:'POST',body:JSON.stringify(result)})}catch(e){$('scheduleMessage').innerHTML=`<div class="notice error">تعذر حفظ الجدول في قاعدة البيانات: ${esc(e.message)}</div>`;nav('schedule');return}
+ schedule=result;renderAll();nav('schedule')}
+$('generate').onclick=doGenerate;$('generateTop').onclick=doGenerate;$('generateDash').onclick=doGenerate;$('toSchedule').onclick=()=>nav('schedule');
+$('saveSettings').onclick=async()=>{const g=(id,lo,hi,def)=>{let v=Number($(id).value);return Number.isFinite(v)&&v>=lo&&v<=hi?v:def};let next={minRest:g('minRest',8,24,11),maxNights:g('maxNights',1,5,3),maxDays:g('maxDays',2,7,5),maxHours:g('maxHours',8,60,40),maxFatigue:g('maxFatigue',3,15,8)};
+ try{next=await api('settings.php',{method:'PUT',body:JSON.stringify(next)})}catch(e){return alert(e.message)}
+ settings=next;loadSettings();alert('تم حفظ إعدادات السلامة');renderAll()};
+function loadSettings(){for(let k in settings)if($(k))$(k).value=settings[k]}
+$('csv').onclick=()=>{if(!schedule)return alert('أنشئ جدولاً أولاً');let rows=[['اليوم','التاريخ','الوردية','الموظف']];schedule.items.forEach(a=>{let d=dateFrom(schedule.week);d.setDate(d.getDate()+a.day);rows.push([dayNames[d.getDay()],localDate(d),shifts.find(s=>s.key===a.shift).name,employeeName(a.empId)])});let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='safe-schedule.csv';a.click();URL.revokeObjectURL(url)};
+$('print').onclick=()=>window.print();
+let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('weekStart').onchange=()=>{$('weekLabel').textContent='أسبوع '+$('weekStart').value};window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true});
+initDate();loadSettings();boot();
+</script></body></html>

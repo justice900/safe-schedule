@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جدول آمن | Safe Schedule</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fa;--card:#fff;--ink:#183247;--mut:#5f7482;--line:#dbe5eb;--navy:#102a43;--acc:#176b87;--accink:#fff;--soft:#e4f1f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1822;--card:#14232f;--ink:#e5eef3;--mut:#93a8b5;--line:#27394a;--navy:#081119;--acc:#3aa6c4;--accink:#06202b;--soft:#16323d}}
+:root[data-theme="dark"]{--bg:#0c1822;--card:#14232f;--ink:#e5eef3;--mut:#93a8b5;--line:#27394a;--navy:#081119;--acc:#3aa6c4;--accink:#06202b;--soft:#16323d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,"Segoe UI",sans-serif;line-height:1.8}
+.hero{background:var(--navy);color:#fff;padding:56px 24px 64px}
+.in{max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;margin:0 0 6px;line-height:1.2}
+.hero .en{color:#9fc3d1;letter-spacing:.12em;font-size:.95rem}
+.hero p{max-width:60ch;color:#d3e4eb;font-size:1.1rem;margin:16px 0 26px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:12px;border:0;padding:13px 22px;font-weight:600}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.main{background:#fff;color:#102a43;font-weight:800;font-size:1.05rem}
+a.main,.ghost{display:inline-block;text-decoration:none;border-radius:12px;padding:13px 22px;font-weight:600}
+.ghost{color:#fff;border:1px solid #ffffff66}
+a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+section{max-width:1000px;margin:auto;padding:36px 24px 0}
+h2{font-size:1.4rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--mut);font-size:.93rem}
+ol{margin:0;padding-inline-start:22px}li{margin:8px 0}
+.note{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:.92rem}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:40px 24px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+<div class="en">SAFE SCHEDULE</div>
+<h1>جدول آمن</h1>
+<p>مجدول ورديات يبني الجدول بخوارزمية تحسين تراعي قواعد الراحة المعروفة علمياً، ويرفض تلقائياً أي جدول يسبب نمط إرهاق تراكمي خطير قبل اعتماده.</p>
+<div class="btns">
+<a class="main" href="SafeSchedule-Windows.zip" download>تحميل التطبيق لويندوز</a>
+<a class="ghost" href="app.html">فتح التطبيق مباشرة (جوال وكمبيوتر)</a>
+</div>
+</div></div>
+
+<section>
+<h2>وش يسوي النظام؟</h2>
+<div class="grid">
+<div class="card"><h3>نموذج التعب التراكمي</h3><p>كل وردية ترفع مؤشر التعب (الليلية أثقل) والراحة تخفضه، والجدول يُرفض لو تجاوز الحد.</p></div>
+<div class="card"><h3>قواعد راحة صارمة</h3><p>حد أدنى 11 ساعة بين وردية ووردية، وأقصى ليالٍ متتالية، وأقصى أيام عمل متتالية، وسقف ساعات أسبوعي.</p></div>
+<div class="card"><h3>Backtracking وتحسين</h3><p>بحث مع تراجع يرتّب المرشحين لتوزيع الأحمال بعدل، ثم فحص نهائي للجدول بالكامل.</p></div>
+<div class="card"><h3>قاعدة بيانات وتسجيل دخول</h3><p>الموظفون والإعدادات والجداول تنحفظ في قاعدة بيانات عبر PHP، وكل مستخدم يدخل بحسابه حسب صلاحيته: مالك أو مشرف أو موظف.</p></div>
+</div>
+</section>
+
+<section>
+<h2>التشغيل مع قاعدة البيانات (XAMPP)</h2>
+<div class="card"><ol>
+<li>ثبّت XAMPP وشغّل <b dir="ltr">Apache</b> و<b dir="ltr">MySQL</b> من لوحة التحكم.</li>
+<li>انسخ مجلد المشروع إلى <b dir="ltr">C:\xampp\htdocs\safe-schedule</b>.</li>
+<li>افتح <b dir="ltr">http://localhost/phpmyadmin</b> ثم Import واختر الملف <b dir="ltr">database/schema.sql</b>.</li>
+<li>افتح <b dir="ltr">http://localhost/safe-schedule/app.html</b> وتأكد إن الحالة «متصل بقاعدة البيانات».</li>
+</ol></div>
+</section>
+
+<section>
+<h2>تثبيت التطبيق على ويندوز</h2>
+<div class="card"><ol>
+<li>ثبّت <b dir="ltr">XAMPP</b> في <b dir="ltr">C:\xampp</b> (ما يحتاج تفتح لوحة التحكم).</li>
+<li>اضغط «تحميل التطبيق لويندوز» وفك ضغط الملف في مكان ثابت (مثلاً المستندات).</li>
+<li>اضغط مرتين على <b dir="ltr">1-Install.bat</b>: ينسخ التطبيق، ويشغّل الخادم، وينشئ قاعدة البيانات، ويضيف اختصار «Safe Schedule» على سطح المكتب.</li>
+<li>أول تشغيل: أنشئ حساب المالك، ثم أضف المشرفين والموظفين من صفحة «الحسابات».</li>
+<li>بعدها افتح التطبيق من اختصار سطح المكتب، وهو يشغّل الخادم تلقائياً.</li>
+</ol>
+<div class="note">يحتاج Microsoft Edge أو Google Chrome. لا تحذف المجلد بعد فك الضغط لأن الاختصار يشغّل التطبيق منه. لو ظهرت رسالة أمان من ويندوز اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</div></div>
+</section>
+
+<section>
+<h2>تثبيته كتطبيق على الجوال</h2>
+<div class="card"><ol>
+<li>اضغط «فتح التطبيق مباشرة».</li>
+<li>أندرويد (Chrome): القائمة ⋮ ثم «تثبيت التطبيق».</li>
+<li>آيفون (Safari): زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</li>
+</ol></div>
+</section>
+
+<footer>جدول آمن – نموذج أكاديمي أولي · الفريق: فيصل الشمري – سلطان العتيبي – يوسف الحربي</footer>
+
+</body>
+</html>
