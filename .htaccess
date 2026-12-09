@@ -1,0 +1,5 @@
+# اسم الموقع لحاله يفتح شاشة تسجيل الدخول مباشرة
+DirectoryIndex app.html index.html
+
+# منع عرض قائمة الملفات
+Options -Indexes
